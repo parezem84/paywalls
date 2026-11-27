@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BPM paywall test plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: one full-width band per test — two phones (control small, test large) beside the test card; stacks on phones. BPM brand: deliberate single dark look. */
+:root {
+  --bg: #0E0E0C;
+  --band: #121210;
+  --ink: #F4F4EF;
+  --muted: #A8A89E;
+  --lime: #E1FF00;
+  --card: #1A1A17;
+  --line: #2C2C27;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+.brand b { color: var(--lime); font-weight: 800; }
+.brand span { color: var(--muted); font-weight: 500; font-size: 14px; }
+nav.tests { display: flex; gap: 6px; flex-wrap: wrap; }
+nav.tests a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); }
+nav.tests a:hover, nav.tests a:focus-visible { color: var(--ink); border-color: var(--muted); outline: none; }
+nav.tests a.on { color: #0E0E0C; background: var(--lime); border-color: var(--lime); }
+
+.intro { padding-block: 48px 8px; }
+.intro h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.intro h1 em { font-style: normal; color: var(--lime); }
+.intro p { margin: 14px 0 0; max-width: 62ch; color: var(--muted); font-size: 17px; }
+
+section.test { padding-block: 56px; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+section.test:nth-child(even) { background: var(--band); }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.phones { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 28px); }
+.ph { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.screen { display: block; aspect-ratio: 390 / 844; object-fit: cover; background: #000; max-width: 100%; }
+.screen.ctl { width: clamp(130px, 15vw, 210px); border-radius: clamp(18px, 2vw, 28px); border: 1.5px solid var(--line); }
+.screen.new { width: clamp(190px, 25vw, 360px); border-radius: clamp(26px, 3vw, 46px); border: 3px solid var(--lime); }
+.cap { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); }
+.cap.new { color: var(--lime); }
+
+.info { min-width: 0; display: flex; flex-direction: column; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--lime); text-transform: uppercase; }
+.info h2 { margin: 10px 0 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+.lede { margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 60ch; }
+.facts { margin: 26px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fact dt { font-size: 13px; color: var(--muted); }
+.fact dd { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.fact.hl { border: 1.5px solid var(--lime); }
+.fact.hl dd { color: var(--lime); }
+.why { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.why h3 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--lime); }
+.why p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; max-width: 64ch; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.option { margin: 14px 0 0; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; max-width: 100%; padding: 8px 14px; border-radius: 999px; border: 1px dashed var(--lime); font-size: 14px; color: var(--ink); }
+.option b { color: var(--lime); font-weight: 700; letter-spacing: 0.08em; font-size: 12px; }
+
+footer { padding-block: 32px 48px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 820px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .phones { justify-content: center; }
+}
+@media (max-width: 440px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .screen.ctl { width: 36vw; }
+  .screen.new { width: 50vw; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>bpm</b> paywall test plan <span>Tangent · Nov 2026</span></div>
+    <nav class="tests" aria-label="Tests">
+      <a href="#test-1">1 · Mosaic</a>
+      <a href="#test-2">2 · Free vs Pro</a>
+      <a href="#test-3">3 · Pulse</a>
+      <a href="#test-4">4 · Win-back</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1>Four layout tests. <em>Same products, same prices.</em></h1>
+    <p>Each test changes only how the paywall looks. Every one runs against the current or likely-winning paywall on the platform and placement named below.</p>
+  </div>
+
+  <section class="test" id="test-1" aria-labelledby="t1-h">
+    <div class="wrap row">
+      <div class="phones">
+        <div class="ph"><img class="screen ctl" src="media/control.jpg" alt="Control: current BPM paywall with one hero photo and a plan carousel"><span class="cap">CONTROL</span></div>
+        <div class="ph"><img class="screen new" src="media/c-mosaic-e1.jpg" alt="Test: a tilted wall of real member selfies above the headline Runners. Climbers. Lifters. Your type."><span class="cap new">TEST</span></div>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Test 1 of 4 · Onboarding</p>
+        <h2 id="t1-h">Athlete mosaic</h2>
+        <p class="lede">Real member selfies, one gender per audience, and a headline built from the sports they picked in onboarding.</p>
+        <dl class="facts">
+          <div class="fact hl"><dt>Platform</dt><dd>iOS + Android</dd></div>
+          <div class="fact hl"><dt>Placement</dt><dd>Onboarding paywall</dd></div>
+          <div class="fact"><dt>Test against</dt><dd>Current onboarding paywall</dd></div>
+          <div class="fact"><dt>Audiences</dt><dd>Men and women, split</dd></div>
+        </dl>
+        <div class="why">
+          <h3>WHY</h3>
+          <p>Photo-first already won onboarding: Sept 10 beat el classico by <span class="num">+49.2%</span> proceeds per user on iOS and <span class="num">+77.1%</span> on Android. Per-gender images lead by <span class="num">+31.9%</span> for women (early).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="test" id="test-2" aria-labelledby="t2-h">
+    <div class="wrap row">
+      <div class="phones">
+        <div class="ph"><img class="screen ctl" src="media/sept10v2.jpg" alt="Control: Sept 10 V2 on Android, a plan carousel above an Included with your subscription feature list"><span class="cap">CONTROL</span></div>
+        <div class="ph"><video class="screen new" src="media/d-free-vs-pro-709.mp4" poster="media/d-still-e1.jpg" autoplay muted loop playsinline aria-label="Test: a woman on the beach laughs, looks at the camera and turns back, above a Free vs Pro table and three plan tiles"></video><span class="cap new">TEST</span></div>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Test 2 of 4 · Pro paywall</p>
+        <h2 id="t2-h">Free vs Pro</h2>
+        <p class="lede">A Free vs Pro table above three plan tiles, so people see what Pro unlocks before they see the price.</p>
+        <p class="option"><b>HERO</b> Can run as a static photo or as this short video loop.</p>
+        <dl class="facts">
+          <div class="fact hl"><dt>Platform</dt><dd>Android first, then iOS</dd></div>
+          <div class="fact hl"><dt>Placement</dt><dd>Pro paywall (pro_default)</dd></div>
+          <div class="fact"><dt>Test against</dt><dd>Sept 10 V2 (likely winner)</dd></div>
+          <div class="fact"><dt>Audiences</dt><dd>Men and women, split</dd></div>
+        </dl>
+        <div class="why">
+          <h3>WHY</h3>
+          <p>On Android Pro, Sept 10 V2 with its feature list leads by <span class="num">+22.4%</span> proceeds per user, while photo-only Sept 10 trails by <span class="num">−4.7%</span>. D pushes that feature list further, so it runs against V2.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="test" id="test-3" aria-labelledby="t3-h">
+    <div class="wrap row">
+      <div class="phones">
+        <div class="ph"><img class="screen ctl" src="media/control.jpg" alt="Control: current BPM paywall with one hero photo and a plan carousel"><span class="cap">CONTROL</span></div>
+        <div class="ph"><video class="screen new" src="media/e-pulse-709.mp4" poster="media/e-still-e1.jpg" autoplay muted loop playsinline aria-label="Test: a lime heartbeat trace sweeps across the top, above Get your heart racing. Pick your pace. and plans named Warm-up, Tempo and Marathon"></video><span class="cap new">TEST</span></div>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Test 3 of 4 · Pro paywall</p>
+        <h2 id="t3-h">Pulse and pace</h2>
+        <p class="lede">A moving heartbeat line and plans named by pace: Warm-up, Tempo, Marathon. Same products, same prices.</p>
+        <dl class="facts">
+          <div class="fact hl"><dt>Platform</dt><dd>iOS</dd></div>
+          <div class="fact hl"><dt>Placement</dt><dd>Pro paywall (pro_default)</dd></div>
+          <div class="fact"><dt>Test against</dt><dd>Winner of the headline test</dd></div>
+          <div class="fact"><dt>Start</dt><dd>After the copy test is called</dd></div>
+        </dl>
+        <div class="why">
+          <h3>WHY</h3>
+          <p>The iOS Pro headline test is flat so far (<span class="num">+2.4%</span> and <span class="num">+0.0%</span> proceeds per user): new words alone don’t move this paywall. E is a bigger, on-brand visual swing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="test" id="test-4" aria-labelledby="t4-h">
+    <div class="wrap row">
+      <div class="phones">
+        <div class="ph"><img class="screen ctl" src="media/winback-control.jpg" alt="Control: current win-back paywall, a text-only one-time offer of 33% off forever at $11.99 a month"><span class="cap">CONTROL</span></div>
+        <div class="ph" id="f-slot"><video class="screen new" src="media/f-ticket-709.mp4" poster="media/f-still-e1.jpg" autoplay muted loop playsinline aria-label="Test: member photos fan out, a lime ticket reading 33% off forever slides up, and $17.99 is crossed out for $11.99 a month"></video><span class="cap new">TEST</span></div>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Test 4 of 4 · Win-back</p>
+        <h2 id="t4-h">Win-back ticket</h2>
+        <p class="lede">The same one-time offer, 33% off forever at <span class="num">$11.99/month</span>, shown as a ticket with member photos and what Pro includes.</p>
+        <dl class="facts">
+          <div class="fact hl"><dt>Platform</dt><dd>iOS + Android</dd></div>
+          <div class="fact hl"><dt>Placement</dt><dd>session_start (Win-back)</dd></div>
+          <div class="fact"><dt>Test against</dt><dd>Tangent Monthly</dd></div>
+          <div class="fact"><dt>Audience</dt><dd>Win Back (all users)</dd></div>
+        </dl>
+        <div class="why">
+          <h3>WHY</h3>
+          <p>The monthly offer already turned lapsed non-payers into buyers: iOS went from <span class="num">0.1%</span> to <span class="num">3.0%</span> conversion, Android from no sales to <span class="num">2.1%</span>. Now test how the offer looks, not the offer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Results from the Tangent × BPM experiment report (Superwall Results tab, full runs as of Nov 24, 2026). Proceeds per user is Superwall’s Estimated APPU. Test 2’s video was generated with AI from a BPM photo, with BPM’s approval, for this mockup.</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video.screen'));
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    var p = v.play && v.play(); if (p && p.catch) p.catch(function () {});
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.tests a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var i = secs.indexOf(e.target);
+          links.forEach(function (l, j) { l.classList.toggle('on', j === i); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'PageDown' && e.key !== 'PageUp') return;
+    var y = window.scrollY + 80, cur = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    var next = (e.key === 'ArrowDown' || e.key === 'PageDown') ? Math.min(cur + 1, secs.length - 1) : Math.max(cur - 1, 0);
+    if (secs[next] && next !== cur) { e.preventDefault(); secs[next].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+})();
+</script>
+
+</body></html>
